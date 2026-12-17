@@ -41,6 +41,7 @@ import { getClassPromotionRules, getUnlockedClasses } from '../data/trainersAndH
 import { OffWeekActionType, exportCareerJson } from '../state/careerStore';
 import { SilkIcon } from './SilkIcon';
 import { CourseDiagramSvg } from './CourseDiagramSvg';
+import heroHappyValleyImg from '../assets/images/hero_happy_valley_night_1797325150461.jpg';
 
 type DashboardTab = 'week' | 'stables' | 'training' | 'calendar' | 'honors';
 
@@ -72,7 +73,7 @@ const STAT_META: { key: keyof JockeyStats; label: string; desc: string }[] = [
   { key: 'affinity', label: '馬匹親和', desc: '讓陌生坐騎更快配合指令並提升上限發揮' },
 ];
 
-const HAPPY_VALLEY_IMG = '/src/assets/images/hero_happy_valley_night_1797325150461.jpg';
+const HAPPY_VALLEY_IMG = heroHappyValleyImg;
 
 export const CareerDashboard: React.FC<CareerDashboardProps> = ({
   career,

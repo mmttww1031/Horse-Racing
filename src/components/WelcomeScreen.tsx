@@ -10,6 +10,7 @@ import {
 } from '../types/game';
 import { INITIAL_TRAINERS } from '../data/trainersAndHorses';
 import { SilkIcon } from './SilkIcon';
+import heroShatinImg from '../assets/images/hero_shatin_dawn_1797325150924.jpg';
 
 interface WelcomeScreenProps {
   existingCareer: CareerState | null;
@@ -72,7 +73,7 @@ const ARCHETYPES: { id: JockeyArchetype; title: string; summary: string; bonus: 
   },
 ];
 
-const HERO_IMG = '/src/assets/images/hero_shatin_dawn_1797325150924.jpg';
+const HERO_IMG = heroShatinImg;
 
 export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   existingCareer,
