@@ -1,0 +1,6 @@
+{
+  "name": "香江策騎錄",
+  "description": "從香港見習騎師起步的 3D 第三人稱寫實賽馬生涯模擬遊戲，體驗真實賽道走位、動態天氣、完整 32 賽日香港馬季與世界一級賽遠征。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
