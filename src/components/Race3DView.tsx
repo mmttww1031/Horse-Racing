@@ -1636,30 +1636,12 @@ export const Race3DView: React.FC<Race3DViewProps> = ({
         </div>
       )}
 
-      {/* Classic 3 - 2 - 1 Race Start Countdown Card */}
+      {/* Simple Bold 3 - 2 - 1 Race Start Countdown */}
       {isPreStart && (
-        <div className="absolute top-28 sm:top-32 left-1/2 -translate-x-1/2 z-30 w-[min(340px,88vw)] bg-[#081C15]/94 border border-[#C9A24B]/65 rounded-xl p-5 text-center shadow-2xl">
-          <div className="text-xs text-[#DFBE72] mb-1">
-            {config.offer.horse.name} · 第 {config.offer.draw} 檔
-          </div>
-          <div className="text-sm font-serif-hk font-semibold text-[#F5F2EA] mb-2">
-            準備開閘
-          </div>
-          <div className="font-mono-num text-6xl sm:text-7xl font-black text-[#DFBE72] leading-none my-2 drop-shadow-[0_2px_12px_rgba(201,162,75,0.45)]">
+        <div className="absolute top-[22%] sm:top-[20%] left-1/2 -translate-x-1/2 z-30 pointer-events-none select-none text-center">
+          <div className="font-mono-num text-7xl sm:text-8xl font-black text-[#DFBE72] leading-none tracking-tight [text-shadow:0_4px_20px_rgba(8,28,21,0.95),0_2px_4px_rgba(0,0,0,0.95)]">
             {Math.max(1, telemetry.countdownVal)}
           </div>
-          <p className="text-[11px] sm:text-xs text-[#B8C7BE] mt-2 mb-3">
-            倒數結束自動彈閘 · 開閘瞬間點擊可獲加速先機
-          </p>
-          <button
-            onPointerDown={(e) => {
-              e.preventDefault();
-              triggerPrimaryAction();
-            }}
-            className="w-full py-2.5 bg-[#C9A24B] active:bg-[#DFBE72] text-[#081C15] font-bold text-sm rounded-lg transition-colors"
-          >
-            開閘搶佔先機（或按空白鍵）
-          </button>
         </div>
       )}
 
@@ -1755,7 +1737,7 @@ export const Race3DView: React.FC<Race3DViewProps> = ({
       )}
 
       {/* ==================== BOTTOM BAR: INSTANT REPLAY TRANSPORT OR LIVE DUAL-THUMB RACING CONTROLS ==================== */}
-      <div className="absolute bottom-3 sm:bottom-4 inset-x-0 z-30 px-2.5 sm:px-5 pointer-events-none flex flex-col items-center">
+      <div className="absolute bottom-1.5 sm:bottom-2.5 inset-x-0 z-30 px-2 sm:px-4 pointer-events-none flex flex-col items-center">
         {isReplay && replayData ? (
           <div className="pointer-events-auto w-full max-w-3xl bg-[#081C15]/94 border border-[#C9A24B]/50 rounded-xl p-3 sm:p-4 shadow-2xl space-y-2.5">
             <div className="flex items-center gap-3">
@@ -1863,35 +1845,35 @@ export const Race3DView: React.FC<Race3DViewProps> = ({
             {/* Desktop Collapse Toggle */}
             <button
               onClick={() => setHudHidden((h) => !h)}
-              className="hidden sm:flex pointer-events-auto items-center gap-1 px-3 py-0.5 mb-1.5 bg-[#081C15]/92 border border-[#C9A24B]/35 rounded text-[11px] text-[#DFBE72] hover:text-[#F5F2EA]"
+              className="hidden lg:flex pointer-events-auto items-center gap-1 px-2.5 py-0.5 mb-1 bg-[#081C15]/90 border border-[#C9A24B]/30 rounded text-[11px] text-[#DFBE72] hover:text-[#F5F2EA]"
             >
-              {hudHidden ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+              {hudHidden ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
               <span>{hudHidden ? '展開操控介面 (H)' : '收合介面 (H)'}</span>
             </button>
 
             {!hudHidden && (
-              <div className="w-full max-w-5xl flex flex-col gap-2 pointer-events-none">
-                {/* Compact Status Telemetry Strip (Stamina + Burst + Speed + Alerts) */}
-                <div className="mx-auto w-full max-w-xl bg-[#081C15]/90 border border-[#C9A24B]/35 rounded-lg px-3.5 py-2 pointer-events-auto">
-                  <div className="flex items-center justify-between gap-3">
+              <div className="w-full max-w-5xl flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-2 pointer-events-none">
+                {/* Compact Status Telemetry Strip (Positioned low between pads on sm+ landscape, slim & low above pads on portrait mobile) */}
+                <div className="order-1 sm:order-2 mx-auto w-full max-w-[260px] sm:flex-1 sm:max-w-[265px] md:max-w-[330px] lg:max-w-[380px] bg-[#081C15]/88 border border-[#C9A24B]/35 rounded-lg px-2.5 py-1 sm:px-3 sm:py-1.5 pointer-events-auto">
+                  <div className="flex items-center justify-between gap-2">
                     {/* Stamina & Anaerobic bars */}
-                    <div className="flex-1 space-y-1.5 min-w-0">
-                      <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex-1 space-y-1 min-w-0">
+                      <div className="flex items-center justify-between text-[10px] leading-none">
                         <span className="text-[#B8C7BE]">體力</span>
-                        <div className="flex items-center gap-2 font-mono-num">
+                        <div className="flex items-center gap-1.5 font-mono-num">
                           {telemetry.severeInterferenceCount > 0 && (
                             <span className="text-[#FF7B72] flex items-center gap-0.5 font-bold">
-                              <AlertTriangle className="w-3 h-3" /> 嚴重碰撞×{telemetry.severeInterferenceCount}
+                              <AlertTriangle className="w-2.5 h-2.5" /> ×{telemetry.severeInterferenceCount}
                             </span>
                           )}
                           {telemetry.isDrafting && (
                             <span className="text-[#72D6A3] flex items-center gap-0.5 font-semibold">
-                              <Shield className="w-3 h-3" /> 遮擋
+                              <Shield className="w-2.5 h-2.5" /> 遮擋
                             </span>
                           )}
                           {telemetry.isBoxedIn && (
                             <span className="text-[#E88D48] flex items-center gap-0.5 font-semibold">
-                              <AlertTriangle className="w-3 h-3" /> 受困
+                              <AlertTriangle className="w-2.5 h-2.5" /> 受困
                             </span>
                           )}
                           <span
@@ -1903,7 +1885,7 @@ export const Race3DView: React.FC<Race3DViewProps> = ({
                           </span>
                         </div>
                       </div>
-                      <div className="h-2 w-full bg-[#12372C] rounded-xs overflow-hidden">
+                      <div className="h-1.5 w-full bg-[#12372C] rounded-xs overflow-hidden">
                         <div
                           className={`h-full transition-all duration-100 ${
                             telemetry.staminaPct < 22
@@ -1915,37 +1897,37 @@ export const Race3DView: React.FC<Race3DViewProps> = ({
                           style={{ width: `${telemetry.staminaPct}%` }}
                         />
                       </div>
-                      <div className="flex items-center gap-2">
-                        <Zap className="w-3 h-3 text-[#C9A24B] shrink-0" />
-                        <div className="h-1.5 flex-1 bg-[#12372C] rounded-xs overflow-hidden">
+                      <div className="flex items-center gap-1.5">
+                        <Zap className="w-2.5 h-2.5 text-[#C9A24B] shrink-0" />
+                        <div className="h-1 flex-1 bg-[#12372C] rounded-xs overflow-hidden">
                           <div
                             className="h-full bg-[#C9A24B]"
                             style={{ width: `${telemetry.anaerobicReservePct}%` }}
                           />
                         </div>
-                        <span className="font-mono-num text-[10px] text-[#DFBE72]">
+                        <span className="font-mono-num text-[9px] leading-none text-[#DFBE72]">
                           {telemetry.anaerobicReservePct}%
                         </span>
                       </div>
                     </div>
 
                     {/* Speed & Pace Indicator */}
-                    <div className="flex items-center gap-3 pl-3 border-l border-[#C9A24B]/20 shrink-0">
+                    <div className="flex items-center gap-2 pl-2 border-l border-[#C9A24B]/20 shrink-0">
                       <div className="text-right">
-                        <div className="font-mono-num text-xl sm:text-2xl font-bold text-[#F5F2EA] leading-none">
+                        <div className="font-mono-num text-sm sm:text-base font-bold text-[#F5F2EA] leading-none">
                           {telemetry.speedKmh}
                         </div>
-                        <div className="text-[10px] text-[#B8C7BE]">km/h</div>
+                        <div className="text-[9px] text-[#B8C7BE] leading-tight">km/h</div>
                       </div>
-                      <div className="text-center min-w-[54px]">
-                        <div className="text-xs font-bold text-[#DFBE72]">
+                      <div className="text-center min-w-[40px]">
+                        <div className="text-[10px] font-bold text-[#DFBE72] leading-tight">
                           {PACE_LABELS[telemetry.paceLevel]}
                         </div>
-                        <div className="flex items-center justify-center gap-0.5 mt-1">
+                        <div className="flex items-center justify-center gap-0.5 mt-0.5">
                           {[0, 1, 2, 3].map((lvl) => (
                             <span
                               key={lvl}
-                              className={`h-1.5 w-3 rounded-xs ${
+                              className={`h-1 w-2 rounded-xs ${
                                 lvl <= telemetry.paceLevel
                                   ? lvl === 3
                                     ? 'bg-[#B8332A]'
@@ -1960,8 +1942,8 @@ export const Race3DView: React.FC<Race3DViewProps> = ({
                   </div>
                 </div>
 
-                {/* Dual-Thumb Control Row: Left Thumb (Steering Pad) + Right Thumb (Pace & Whip Pad) */}
-                <div className="w-full flex items-end justify-between gap-2 sm:gap-4 pointer-events-none">
+                {/* Portrait Mobile Thumb Row Wrapper / Landscape Split Orders */}
+                <div className="order-2 sm:contents w-full flex items-end justify-between gap-2 pointer-events-none">
                   {/* LEFT THUMB ZONE: Wide Slide-and-Hold Steering Pad */}
                   <div
                     ref={steerPadRef}
@@ -1981,32 +1963,32 @@ export const Race3DView: React.FC<Race3DViewProps> = ({
                       handleSteerPadPointer(e, false);
                     }}
                     onPointerCancel={() => handleSteerPadPointer(null, false)}
-                    className="pointer-events-auto touch-none flex items-center gap-1.5 p-1.5 bg-[#081C15]/92 border border-[#C9A24B]/40 rounded-xl shadow-xl"
+                    className="sm:order-1 pointer-events-auto touch-none flex items-center gap-1 p-1 sm:p-1.5 bg-[#081C15]/92 border border-[#C9A24B]/40 rounded-xl shadow-xl shrink-0"
                   >
                     <div
-                      className={`flex flex-col items-center justify-center w-16 h-16 sm:w-20 sm:h-16 rounded-lg border transition-colors ${
+                      className={`flex flex-col items-center justify-center w-14 h-12 sm:w-16 sm:h-14 md:w-18 md:h-15 rounded-lg border transition-colors ${
                         steerUiState === 'left'
                           ? 'bg-[#C9A24B] text-[#081C15] border-[#DFBE72]'
                           : 'bg-[#12372C] text-[#F5F2EA] border-[#C9A24B]/30'
                       }`}
                     >
-                      <ChevronLeft className="w-6 h-6" />
-                      <span className="text-[11px] font-bold leading-none">左移</span>
+                      <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+                      <span className="text-[10px] sm:text-[11px] font-bold leading-none">左移</span>
                     </div>
                     <div
-                      className={`flex flex-col items-center justify-center w-16 h-16 sm:w-20 sm:h-16 rounded-lg border transition-colors ${
+                      className={`flex flex-col items-center justify-center w-14 h-12 sm:w-16 sm:h-14 md:w-18 md:h-15 rounded-lg border transition-colors ${
                         steerUiState === 'right'
                           ? 'bg-[#C9A24B] text-[#081C15] border-[#DFBE72]'
                           : 'bg-[#12372C] text-[#F5F2EA] border-[#C9A24B]/30'
                       }`}
                     >
-                      <ChevronRight className="w-6 h-6" />
-                      <span className="text-[11px] font-bold leading-none">右移</span>
+                      <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+                      <span className="text-[10px] sm:text-[11px] font-bold leading-none">右移</span>
                     </div>
                   </div>
 
                   {/* RIGHT THUMB ZONE: Ergonomic Pace Up/Down + Crouch Toggle + Big Golden Whip/Gate Button */}
-                  <div className="pointer-events-auto touch-none flex items-center gap-1.5 sm:gap-2 p-1.5 bg-[#081C15]/92 border border-[#C9A24B]/40 rounded-xl shadow-xl">
+                  <div className="sm:order-3 pointer-events-auto touch-none flex items-center gap-1 sm:gap-1.5 p-1 sm:p-1.5 bg-[#081C15]/92 border border-[#C9A24B]/40 rounded-xl shadow-xl shrink-0">
                     {/* Pace Up / Down Stacked Pair */}
                     <div className="flex flex-col gap-1">
                       <button
@@ -2015,9 +1997,9 @@ export const Race3DView: React.FC<Race3DViewProps> = ({
                           audioRef.current?.resume();
                           inputRef.current.paceUp = true;
                         }}
-                        className="flex items-center justify-center gap-1 px-3 h-7.5 bg-[#143B2E] active:bg-[#C9A24B] active:text-[#081C15] text-[#F5F2EA] border border-[#C9A24B]/35 rounded-md text-xs font-bold whitespace-nowrap"
+                        className="flex items-center justify-center gap-0.5 px-2 sm:px-2.5 h-[22px] sm:h-7 bg-[#143B2E] active:bg-[#C9A24B] active:text-[#081C15] text-[#F5F2EA] border border-[#C9A24B]/35 rounded-md text-[11px] sm:text-xs font-bold whitespace-nowrap"
                       >
-                        <ChevronUp className="w-3.5 h-3.5" /> 推騎
+                        <ChevronUp className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> 推騎
                       </button>
                       <button
                         onPointerDown={(e) => {
@@ -2025,9 +2007,9 @@ export const Race3DView: React.FC<Race3DViewProps> = ({
                           audioRef.current?.resume();
                           inputRef.current.paceDown = true;
                         }}
-                        className="flex items-center justify-center gap-1 px-3 h-7.5 bg-[#12372C] active:bg-[#C9A24B] active:text-[#081C15] text-[#C7D4CC] border border-[#C9A24B]/25 rounded-md text-xs font-bold whitespace-nowrap"
+                        className="flex items-center justify-center gap-0.5 px-2 sm:px-2.5 h-[22px] sm:h-7 bg-[#12372C] active:bg-[#C9A24B] active:text-[#081C15] text-[#C7D4CC] border border-[#C9A24B]/25 rounded-md text-[11px] sm:text-xs font-bold whitespace-nowrap"
                       >
-                        <ChevronDown className="w-3.5 h-3.5" /> 留力
+                        <ChevronDown className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> 留力
                       </button>
                     </div>
 
@@ -2037,23 +2019,23 @@ export const Race3DView: React.FC<Race3DViewProps> = ({
                         e.preventDefault();
                         toggleCrouch();
                       }}
-                      className={`flex flex-col items-center justify-center w-14 h-16 sm:w-16 rounded-lg border text-[11px] font-bold transition-colors whitespace-nowrap ${
+                      className={`flex flex-col items-center justify-center w-11 h-12 sm:w-13 sm:h-14 md:w-15 md:h-15 rounded-lg border text-[10px] sm:text-[11px] font-bold transition-colors whitespace-nowrap ${
                         crouchToggled || telemetry.isCrouching
                           ? 'bg-[#1E5C45] border-[#DFBE72] text-[#F5F2EA]'
                           : 'bg-[#12372C] border-[#C9A24B]/30 text-[#B8C7BE]'
                       }`}
                     >
-                      <Wind className="w-4 h-4 mb-0.5" />
+                      <Wind className="w-3.5 h-3.5 sm:w-4 sm:h-4 mb-0.5" />
                       <span>伏身</span>
                     </button>
 
-                    {/* Primary Big Golden Whip / Gate Break Action Button with live Cooldown Fill */}
+                    {/* Primary Big Golden Whip / Gate Action Button with live Cooldown Fill */}
                     <button
                       onPointerDown={(e) => {
                         e.preventDefault();
                         triggerPrimaryAction();
                       }}
-                      className={`relative overflow-hidden flex flex-col items-center justify-center min-w-[88px] sm:min-w-[112px] h-16 px-3 rounded-lg border-2 font-bold transition-colors whitespace-nowrap ${
+                      className={`relative overflow-hidden flex flex-col items-center justify-center min-w-[76px] sm:min-w-[94px] md:min-w-[106px] h-12 sm:h-14 md:h-15 px-2 sm:px-3 rounded-lg border-2 font-bold transition-colors whitespace-nowrap ${
                         isPreStart
                           ? 'bg-[#C9A24B] active:bg-[#DFBE72] border-[#F5E2A8] text-[#081C15]'
                           : telemetry.whipWarning
@@ -2069,14 +2051,14 @@ export const Race3DView: React.FC<Race3DViewProps> = ({
                           style={{ width: `${Math.max(0, 100 - telemetry.whipCooldownPct)}%` }}
                         />
                       )}
-                      <span className="relative z-10 text-sm sm:text-base leading-tight">
+                      <span className="relative z-10 text-xs sm:text-sm md:text-base leading-tight">
                         {isPreStart
                           ? '彈閘起跑'
                           : telemetry.staminaPct <= 10
                           ? '力竭催策'
                           : '打鞭衝刺'}
                       </span>
-                      <span className="relative z-10 font-mono-num text-[10px] opacity-90 mt-0.5">
+                      <span className="relative z-10 font-mono-num text-[9px] sm:text-[10px] opacity-90 mt-0.5">
                         {isPreStart
                           ? '空白鍵'
                           : !telemetry.whipSweetSpot
